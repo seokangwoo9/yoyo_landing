@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#030405">
+  <title>YOYO — Stay close to your favorite people</title>
+  <meta name="description" content="Make plans in the group chat, catch up on a call, and share stories with friends. Try YOYO right in your browser.">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="preload" href="assets/afterglow.webp" as="image">
+  <link rel="stylesheet" href="assets/fonts/font.css">
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="motion.css">
+  <script src="motion.js" defer></script>
+  <script src="yoyo.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="i-chart-no-axes-column" viewBox="0 0 24 24"><path d="M5 21v-6"/><path d="M12 21V3"/><path d="M19 21V9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-circle-user-round" viewBox="0 0 24 24"><path d="M17.925 20.056a6 6 0 0 0-11.851.001"/><circle cx="12" cy="11" r="4"/><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+    <symbol id="i-message-circle-more" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></symbol>
+    <symbol id="i-mic-off" viewBox="0 0 24 24"><path d="M12 19v3"/><path d="M15 9.34V5a3 3 0 0 0-5.68-1.33"/><path d="M16.95 16.95A7 7 0 0 1 5 12v-2"/><path d="M18.89 13.23A7 7 0 0 0 19 12v-2"/><path d="m2 2 20 20"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+    <symbol id="i-users-round" viewBox="0 0 24 24"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+    <symbol id="i-video-off" viewBox="0 0 24 24"><path d="M10.66 6H14a2 2 0 0 1 2 2v2.5l5.248-3.062A.5.5 0 0 1 22 7.87v8.196"/><path d="M16 16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  </svg>
+  <a class="skip-link" href="#features" data-zh="跳到功能体验">Skip to features</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="#top" aria-label="YOYO"><img src="assets/yoyo.svg" alt="" width="88" height="36"></a>
+    <nav class="site-links" id="navigation" aria-label="Main" data-zh-label="主导航">
+      <a href="#features" data-zh="功能">Features</a>
+      <a href="#stories" data-zh="动态">Stories</a>
+      <a href="#space" data-zh="空间">Space</a>
+      <a href="#faq" data-zh="常见问题">FAQ</a>
+    </nav>
+    <div class="head-actions">
+      <button class="language" aria-label="切换到中文" data-zh-label="EN · Switch to English">
+        <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span data-zh="EN">中文</span>
+      </button>
+      <button class="pill primary" data-open="chat"><span data-zh="体验群聊">Try the chat</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button>
+      <button class="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Menu" data-zh-label="菜单"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <h1 id="headline"><span data-zh="和在乎的人">Stay close to</span>
+          <span data-zh="再靠近一点。">your favorite people.</span></h1>
+        <p><span data-zh="在 YOYO，聊近况、约周末、打个视频电话，">Make plans in the group chat, catch up on a video call,</span>
+          <span data-zh="把生活里的小事分享给彼此。">and share the moments in between with YOYO.</span></p>
+      </div>
+      <div class="horizon">
+        <div class="light-band" aria-hidden="true"></div>
+        <div class="spill" aria-hidden="true"></div>
+        <div class="phone-arrival">
+          <button class="device hero-phone" data-open="chat" aria-label="Try the Weekend Club group chat" data-zh-label="体验周末俱乐部群聊">
+            <span class="glass">
+              <img class="screen" src="assets/screens/stories-en.webp" data-screen="stories" width="1179" height="1452" alt="" fetchpriority="high">
+              <span class="inbox-shade"></span>
+              <span class="reflection"></span>
+            </span>
+            <span class="alerts" aria-hidden="true">
+              <span class="alert">
+                <img src="assets/photos/mia.webp" alt="" width="40" height="40">
+                <span><b>Mia Chen</b><span data-zh="周六大家有空吗？">Anyone free on Saturday?</span></span>
+                <small data-zh="现在">now</small>
+              </span>
+              <span class="alert">
+                <img src="assets/photos/jo.webp" alt="" width="40" height="40">
+                <span><b>Jo Morgan</b><span data-zh="算我一个！去哪儿玩？">I’m in! What’s the plan?</span></span>
+                <small data-zh="现在">now</small>
+              </span>
+              <span class="alert">
+                <img src="assets/photos/leo.webp" alt="" width="40" height="40">
+                <span><b>Leo Park</b><span data-zh="我带相机来。">I can bring my camera.</span></span>
+                <small data-zh="现在">now</small>
+              </span>
+            </span>
+          </button>
+        </div>
+        <button class="motion-toggle" aria-label="Pause animations" data-zh-label="暂停动画" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>
+          <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="story-rail" id="stories" aria-labelledby="story-heading">
+      <h2 id="story-heading" data-zh="周末俱乐部的好友动态">Stories from the Weekend Club</h2>
+      <p data-zh="点开头像，看看大家在做什么。">Pick a friend to see their day.</p>
+      <div class="people"></div>
+    </section>
+
+    <section id="features" class="features" aria-labelledby="features-heading">
+      <h2 id="features-heading" class="section-title">
+        <span data-zh="从群里的一句话">From a group chat</span>
+        <span data-zh="到说走就走的周末。">to a weekend away.</span>
+      </h2>
+      <div class="feature-tabs" role="tablist" aria-label="Explore YOYO" data-zh-label="探索 YOYO">
+        <span class="tab-indicator" aria-hidden="true"></span>
+        <button id="tab-chat" role="tab" aria-controls="show-chat" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-message-circle-more"/></svg><span data-zh="聊天">Chats</span></button>
+        <button id="tab-poll" role="tab" aria-controls="show-poll" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="#i-chart-no-axes-column"/></svg><span data-zh="投票">Polls</span></button>
+        <button id="tab-call" role="tab" aria-controls="show-call" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span data-zh="通话">Calls</span></button>
+        <button id="tab-photo" role="tab" aria-controls="show-photo" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span data-zh="照片">Photos</span></button>
+        <button id="tab-story" role="tab" aria-controls="show-story" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-circle-user-round"/></svg><span data-zh="动态">Stories</span></button>
+      </div>
+
+      <div class="showcase">
+        <div class="frame">
+          <div class="stage">
+            <section id="show-chat" role="tabpanel" aria-labelledby="tab-chat" hidden>
+              <div class="chat-sample">
+                <div class="chat-name"><img src="assets/photos/sunset.webp" width="44" height="44" alt="" loading="lazy">
+                  <div><strong data-zh="周末俱乐部">Weekend Club</strong><small data-zh="6 位成员">6 members</small></div>
+                </div>
+                <div class="thread sample-thread" tabindex="0" role="log" aria-label="Example messages" data-zh-label="示例消息"></div>
+                <form class="composer">
+                  <input type="text" placeholder="Message the group" autocomplete="off" maxlength="500" aria-label="Group message" data-zh-label="群消息">
+                  <button aria-label="Send message" data-zh-label="发送消息" disabled><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+                </form>
+              </div>
+            </section>
+            <section id="show-poll" role="tabpanel" aria-labelledby="tab-poll">
+              <div class="destinations" aria-hidden="true">
+                <img class="selected" src="assets/photos/beach.webp" alt="" loading="lazy">
+                <img src="assets/photos/summit.webp" alt="" loading="lazy">
+                <img src="assets/photos/dinner.webp" alt="" loading="lazy">
+              </div>
+              <div class="poll glass-panel"></div>
+            </section>
+            <section id="show-call" role="tabpanel" aria-labelledby="tab-call" hidden>
+              <div class="call-sample">
+                <span class="sim-label" data-zh="模拟通话 · 不使用相机和麦克风">Call preview · No camera or mic access</span>
+                <img src="assets/photos/mia.webp" width="104" height="104" alt="Mia" loading="lazy">
+                <h3>Mia Chen</h3>
+                <p class="call-status" role="timer"></p>
+                <div class="call-actions">
+                  <button class="call-mic" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg><svg class="icon" aria-hidden="true"><use href="#i-mic-off"/></svg></button>
+                  <button class="call-start"></button>
+                  <button class="call-camera" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg><svg class="icon" aria-hidden="true"><use href="#i-video-off"/></svg></button>
+                </div>
+              </div>
+            </section>
+            <section id="show-photo" role="tabpanel" aria-labelledby="tab-photo" hidden>
+              <div class="photo-sample">
+                <div class="photo-stage">
+                  <img src="assets/photos/sunset.webp" alt="" loading="lazy">
+                  <div class="photo-bar">
+                    <img class="photo-author" src="assets/photos/jo.webp" width="36" height="36" alt="" loading="lazy">
+                    <span aria-live="polite"></span>
+                    <button class="photo-heart" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+                  </div>
+                </div>
+                <button class="prev circle" aria-label="Previous photo" data-zh-label="上一张照片"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+                <button class="next circle" aria-label="Next photo" data-zh-label="下一张照片"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+              </div>
+            </section>
+            <section id="show-story" role="tabpanel" aria-labelledby="tab-story" hidden>
+              <div class="story-fan"></div>
+            </section>
+          </div>
+        </div>
+
+        <div class="feature-foot">
+          <div>
+            <h3 class="feature-line"></h3>
+            <p class="feature-detail"></p>
+            <button class="pill primary" data-open="chat"><span data-zh="打开群聊">Open group chat</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button>
+          </div>
+          <div class="feature-aside" aria-hidden="true">
+            <div class="aside-title"><i></i><i></i><i></i></div>
+            <div class="aside-conversation"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="day">
+      <section class="day-intro" aria-labelledby="day-heading">
+        <h2 class="section-title" id="day-heading">
+          <span><b data-zh="随时">Anytime, </b><strong data-zh="随地。">anywhere.</strong></span>
+          <span data-zh="聊天就在指尖。">Right at your fingertips.</span>
+        </h2>
+        <div class="day-scene">
+          <div class="cloud" aria-hidden="true"></div>
+          <button class="device day-phone" data-open="chat" aria-label="Open the Weekend Club group chat" data-zh-label="打开周末俱乐部群聊">
+            <span class="glass">
+              <img class="screen" data-screen="chat" src="assets/screens/chat-en.webp" width="1179" height="1452" loading="lazy" alt="">
+            </span>
+          </button>
+          <div class="cloud foreground" aria-hidden="true"></div>
+          <button class="pill solid" data-open="chat"><span data-zh="体验群聊">Try the chat</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button>
+        </div>
+        <div class="perks">
+          <div>
+            <svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg>
+            <h3 data-zh="语音消息">Voice messages</h3>
+            <p data-zh="有些事打字说不清，发条语音讲给好友听。">Send a voice note when the story is too good to type.</p>
+          </div>
+          <div>
+            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+            <h3 data-zh="置顶聊天">Pinned chats</h3>
+            <p data-zh="把常聊的人放在消息列表最上面。">Keep favorite conversations at the top of your inbox.</p>
+          </div>
+          <div>
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <h3 data-zh="聊天搜索">Chat search</h3>
+            <p data-zh="上个月提过的那家咖啡店，搜一下就能找到。">Find the name of that café someone mentioned last month.</p>
+          </div>
+          <div>
+            <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+            <h3 data-zh="消息回应">Reactions</h3>
+            <p data-zh="给喜欢的照片点个赞，不打断群里的话题。">Leave a heart on a photo without interrupting the chat.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="space" id="space" aria-labelledby="space-heading">
+        <div class="space-content">
+          <h2 id="space-heading" class="section-title"><span data-zh="你的空间，">Your Space.</span>
+            <span data-zh="你选谁能看。">Your audience.</span></h2>
+          <p data-zh="这张照片想给谁看？发布空间动态时，可以单独设置每条内容的可见范围。">Who gets to see this one? Choose an audience for each photo you share in Space.</p>
+          <fieldset class="audience">
+            <legend class="sr-only" data-zh="谁可以看到这条动态？">Who can see this post?</legend>
+            <label>
+              <input type="radio" name="visibility" value="friends" checked>
+              <svg class="icon" aria-hidden="true"><use href="#i-users-round"/></svg><span data-zh="好友可见">Friends</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+            </label>
+            <label>
+              <input type="radio" name="visibility" value="public">
+              <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span data-zh="所有人可见">Everyone</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+            </label>
+            <label>
+              <input type="radio" name="visibility" value="private">
+              <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-zh="仅自己可见">Only me</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+            </label>
+          </fieldset>
+        </div>
+        <figure class="post">
+          <img src="assets/photos/bonfire.webp" alt="Friends sitting around a campfire at dusk" data-zh-alt="傍晚，好友们围坐在篝火旁" loading="lazy" width="1350" height="900">
+          <figcaption>
+            <img src="assets/photos/maya.webp" alt="" width="42" height="42" loading="lazy">
+            <span><strong>Maya Chen</strong><span data-zh="今晚没有人想先回家。">Nobody wanted to go home.</span></span>
+            <span class="audience-badge" aria-live="polite"></span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="themes" id="themes" aria-labelledby="theme-heading">
+        <div class="themes-heading">
+          <h2 class="section-title" id="theme-heading">
+            <span data-zh="换个心情，">Make your chats</span>
+            <span data-zh="换个聊天主题。">feel like <strong>you.</strong></span>
+          </h2>
+          <div class="themes-intro">
+            <p data-zh="挑一套 YOYO 自带的装扮，在示例群聊里试试头像框、气泡和背景。">Pick a built-in theme to try its avatar frame, chat bubbles, and wallpaper in the group chat.</p>
+            <div class="shelf-controls">
+              <button class="circle prev" aria-label="Previous themes" data-zh-label="上一组装扮"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+              <button class="circle next" aria-label="Next themes" data-zh-label="下一组装扮"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="theme-shelf"></div>
+      </section>
+
+      <section class="faq" id="faq" aria-labelledby="faq-heading">
+        <h2 class="section-title" id="faq-heading"><span data-zh="还有问题？">Still have questions?</span>
+          <em data-zh="快速了解 YOYO。">We’ve got you covered.</em></h2>
+        <div class="questions">
+          <details open>
+            <summary><span data-zh="网页版里可以体验什么？">What can I do in the YOYO preview?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+            <p data-zh="可以在示例群聊中发消息、投票、给照片点赞，还能试用聊天装扮。体验内容只保留在当前页面，刷新即可重置。">Send a message to the sample group, vote on a plan, react to photos, and try on a theme. Everything stays in this tab. Reload the page to start over.</p>
+          </details>
+          <details>
+            <summary><span data-zh="支持语音和视频通话吗？">Can I make voice and video calls?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+            <p data-zh="可以。在手机端打开好友的聊天窗口，就能选择语音或视频通话。这里的模拟通话只用示例图片，不会调用相机或麦克风。">Yes. In the mobile app, open a conversation with a friend and choose a voice or video call. The call preview here uses sample images and never turns on your camera or microphone.</p>
+          </details>
+          <details>
+            <summary><span data-zh="如何在群聊中投票？">How do group polls work?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+            <p data-zh="在群聊中点开加号，选择投票，填写问题和选项。在本页的周末投票中，点选一个选项即可投票，再点一次可撤销。">In a group chat, open the + menu, choose Poll, and add a question and options. To try voting here, select an option in the weekend poll. Tap it again to undo.</p>
+          </details>
+          <details>
+            <summary><span data-zh="谁能看到我的空间动态？">Who can see what I post in Space?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+            <p data-zh="每条空间动态都可以选择好友可见、所有人可见或仅自己可见。发布后也可以在该条动态的菜单里修改可见范围。">Choose Friends, Everyone, or Only me for each Space post. You can change the audience later from the menu on your own post.</p>
+          </details>
+          <details>
+            <summary><span data-zh="可以自定义聊天界面吗？">Can I change the way my chats look?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+            <p data-zh="可以。在手机端能整套使用装扮，也能单独搭配气泡、头像框和背景。上方画廊里可以试用五套内置装扮。">Yes. Choose a theme in the mobile app or mix individual chat bubbles, avatar frames, and backgrounds. Try the five built-in sets in the gallery above.</p>
+          </details>
+          <details>
+            <summary><span data-zh="网页体验需要注册吗？">Do I need an account to try YOYO?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+            <p data-zh="不用注册或下载。这里展示的是示例人物和消息，输入内容不会发送到真实会话。">No account or download is needed for the preview. The people and messages are examples, and nothing you type is sent to a real conversation.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-body">
+      <div class="footer-brand">
+        <a class="wordmark" href="#top" aria-label="YOYO"><img src="assets/yoyo.svg" width="86" height="36" alt=""></a>
+        <p data-zh="和在乎的人再靠近一点。">Stay close to your favorite people.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer" data-zh-label="页脚导航">
+        <div><a href="#features" data-zh="功能">Features</a><a href="#stories" data-zh="动态">Stories</a><a href="#space" data-zh="空间">Space</a></div>
+        <div><a href="#themes" data-zh="聊天装扮">Themes</a><a href="#faq" data-zh="常见问题">FAQ</a><button data-open="chat" data-zh="体验群聊">Try the chat</button></div>
+      </nav>
+      <a class="circle" href="#top" aria-label="Back to top" data-zh-label="回到顶部"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog class="preview" aria-labelledby="preview-name">
+    <h2 class="sr-only" id="preview-name" data-zh="YOYO 本地体验">YOYO local preview</h2>
+    <div class="preview-top">
+      <div class="preview-nav" role="group" aria-label="Preview" data-zh-label="体验">
+        <button data-view="chat" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-message-circle-more"/></svg><span data-zh="群聊">Chat</span></button>
+        <button data-view="stories" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-circle-user-round"/></svg><span data-zh="动态">Stories</span></button>
+      </div>
+      <button class="close circle" aria-label="Close preview" data-zh-label="关闭体验" autofocus><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="chat-view">
+      <div class="chat-name">
+        <img src="assets/photos/sunset.webp" width="44" height="44" alt="" loading="lazy">
+        <div><strong data-zh="周末俱乐部">Weekend Club</strong><small data-zh="6 位成员 · 仅在本页体验">6 members · Local preview</small></div>
+        <button class="reset-theme" hidden><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg><span data-zh="恢复默认">Reset theme</span></button>
+      </div>
+      <div class="thread" role="log" tabindex="0" aria-label="Group chat" data-zh-label="群聊内容"></div>
+      <form class="composer">
+        <input type="text" autocomplete="off" placeholder="Message the group" maxlength="500" aria-label="Group message" data-zh-label="群消息">
+        <button aria-label="Send message" data-zh-label="发送消息" disabled><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+      </form>
+    </div>
+    <div class="story-view" hidden>
+      <img class="story-image" alt="" loading="lazy">
+      <div class="segments" aria-hidden="true"></div>
+      <div class="story-top">
+        <img class="story-avatar" width="42" height="42" alt="">
+        <strong></strong>
+        <span></span>
+        <button class="play-toggle circle"></button>
+      </div>
+      <button class="prev circle" aria-label="Previous story" data-zh-label="上一条动态"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+      <button class="next circle" aria-label="Next story" data-zh-label="下一条动态"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+      <div class="story-bottom"><p aria-live="polite"></p>
+        <button class="story-heart" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
